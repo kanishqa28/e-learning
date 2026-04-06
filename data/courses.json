@@ -1,0 +1,92 @@
+{
+  "modules": {
+    "Data Analytics": {
+      "title": "Data Analytics Notes",
+      "content": "<ul><li>Introduction to Data Analytics</li><li>Data Cleaning & Preprocessing</li><li>Exploratory Data Analysis (EDA)</li><li>Visualization Techniques</li></ul>",
+      "pdfUrl": "notes/Data_Analytics_Notes.pdf",
+      "youtubeLinks": [
+        {
+          "title": "data analytics ",
+          "url": "https://youtu.be/VaSjiJMrq24?si=rcpJYRcAMY_82dKp"
+        }
+      ],
+      "easy": [
+        {
+          "name": "basics",
+          "url": "notes/eBook_Data_Analytics.pdf"
+        }
+      ],
+      "medium": [],
+      "hard": []
+    },
+    "Aptitude": {
+      "title": "Aptitude Notes",
+      "content": "<ul><li>Quantitative Aptitude Basics</li><li>Logical Reasoning</li><li>Verbal Ability</li><li>Data Interpretation</li></ul>",
+      "pdfUrl": "notes/Aptitude_Notes.pdf",
+      "youtubeLinks": [],
+      "easy": [],
+      "medium": [],
+      "hard": []
+    },
+    "DSA": {
+      "title": "Data Structures & Algorithms",
+      "content": "<ul><li>Arrays & Strings</li><li>Linked Lists</li><li>Trees & Graphs</li><li>Sorting & Searching Algorithms</li></ul>",
+      "pdfUrl": "notes/DSA_Notes.pdf",
+      "youtubeLinks": [],
+      "easy": [],
+      "medium": [],
+      "hard": []
+    },
+    "UI / UX": {
+      "title": "UI / UX Design Notes",
+      "content": "<ul><li>Principles of Design</li><li>User Research</li><li>Wireframing & Prototyping</li><li>Usability Testing</li></ul>",
+      "pdfUrl": "notes/UI_UX_Design_Notes.pdf",
+      "youtubeLinks": [],
+      "easy": [],
+      "medium": [],
+      "hard": []
+    },
+    "Web Dev": {
+      "title": "Web Development Notes",
+      "content": "<ul><li>HTML5 & CSS3</li><li>JavaScript ES6+</li><li>Frontend Frameworks (React)</li><li>Backend Basics</li></ul>",
+      "pdfUrl": "notes/Web_Development_Notes.pdf",
+      "youtubeLinks": [],
+      "easy": [],
+      "medium": [],
+      "hard": []
+    },
+    "Machine Learning": {
+      "title": "Machine Learning Notes",
+      "content": "<ul><li>Supervised vs Unsupervised Learning</li><li>Regression & Classification</li><li>Neural Networks</li><li>Model Evaluation</li></ul>",
+      "pdfUrl": "notes/Machine_Learning_Notes.pdf",
+      "youtubeLinks": [],
+      "easy": [],
+      "medium": [],
+      "hard": []
+    }
+  },
+  "quizzes": {
+    "Data Analytics": [],
+    "Aptitude": [],
+    "DSA": [],
+    "UI / UX": [],
+    "Web Dev": [],
+    "Machine Learning": []
+  },
+  "pyqs": {
+    "2022": [
+      "Q1. What is Machine Learning? List types. (10 marks)",
+      "Q2. Explain SQL Joins with examples. (10 marks)",
+      "Q3. Write a program to reverse a string. (5 marks)"
+    ],
+    "2023": [
+      "Q1. Explain the Data Science Life Cycle. (10 marks)",
+      "Q2. Differentiate between lists and tuples in Python. (5 marks)",
+      "Q3. Designing a login page using HTML/CSS. (10 marks)",
+      "what is eda ? explain it with its importance "
+    ],
+    "2024": [
+      "what is SQL? and write 10 commands of SQL "
+    ]
+  }
+}

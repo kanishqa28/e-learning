@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Kaksha - E-Learning Dashboard</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+
+<body>
+  <div id="authModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+
+      <div id="loginForm">
+        <h2>Welcome Back!</h2>
+
+        <input type="email" id="loginEmail" placeholder="Enter email (e.g., student@itm.edu)" />
+
+        <div class="password-container">
+          <input type="password" id="loginPass" placeholder="Password" />
+
+          <i class="fa-solid fa-eye" onclick="togglePassword('loginPass')"></i>
+        </div>
+
+        <button onclick="handleLogin()">Log In</button>
+
+        <p class="switch-text">
+          New here? <span onclick="switchAuth('signup')">Sign Up</span>
+        </p>
+      </div>
+
+      <div id="signupForm" style="display: none">
+        <h2>Create Account</h2>
+
+        <input type="text" id="signName" placeholder="Full Name" />
+
+        <input type="email" id="signEmail" placeholder="Email" />
+
+        <div class="password-container">
+          <input type="password" id="signPass" placeholder="Create Password" />
+
+          <i class="fa-solid fa-eye" onclick="togglePassword('signPass')"></i>
+        </div>
+
+        <button onclick="handleSignup()">Sign Up</button>
+
+        <p class="switch-text">
+          Already have an account?
+
+          <span onclick="switchAuth('login')">Log In</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <aside class="sidebar">
+      <div class="logo"><i class="fa-solid fa-book-open"></i> E- KAKSHA</div>
+
+      <div class="user-greeting">
+        <p>Hey <span id="userNameDisplay">Student</span>!!</p>
+      </div>
+
+      <nav>
+        <ul>
+          <li onclick="showSection('modules')" class="active">
+            <i class="fa-solid fa-layer-group"></i> Modules
+          </li>
+
+          <li onclick="showSection('quizzes')">
+            <i class="fa-solid fa-clipboard-question"></i> Quizzes
+          </li>
+
+          <li onclick="showSection('notes')">
+            <i class="fa-solid fa-note-sticky"></i> Notes
+          </li>
+
+          <li onclick="showSection('pyqs')">
+            <i class="fa-solid fa-file-pen"></i> PYQ'S
+          </li>
+
+          <li onclick="showSection('settings')">
+            <i class="fa-solid fa-gear"></i> Settings
+          </li>
+        </ul>
+      </nav>
+
+      <div class="bottom-menu">
+        <div class="theme-toggle" onclick="toggleTheme()">
+          <i class="fa-solid fa-moon"></i> <span>Dark Mode</span>
+        </div>
+        <div class="teacher-link" style="margin-top: 10px; cursor: pointer; color: var(--text-color); padding: 10px;"
+          onclick="showSection('teacher-section')">
+          <i class="fa-solid fa-chalkboard-user"></i> <span>Teacher Dashboard</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header>
+        <div class="menu-toggle" onclick="toggleSidebar()">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+
+        <div class="search-bar">
+          <input type="text" placeholder="Search your course..." />
+
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+
+        <div class="header-actions">
+          <div class="notification-container" style="position: relative;">
+            <i class="fa-solid fa-bell notification-icon" onclick="toggleNotifications()"></i>
+            <span class="badge"
+              style="display:none; position: absolute; top: -5px; right: -5px; background: red; color: white; border-radius: 50%; padding: 2px 6px; font-size: 10px;">3</span>
+            <div id="notificationDropdown" class="notification-dropdown" style="display: none;">
+              <!-- Notifications injected here -->
+              <p>No new notifications</p>
+            </div>
+          </div>
+
+          <button class="btn-login" onclick="handleAuthAction()">
+            Log In / Sign Up
+          </button>
+        </div>
+      </header>
+
+      <section id="modules" class="content-section">
+        <h2>Your Courses</h2>
+
+        <div class="grid-container">
+          <div class="card" onclick="openNotes('Data Analytics')">
+            <h3>Data Analytics</h3>
+            <div class="progress-container">
+              <div class="progress-bar" style="width: 0%"></div>
+            </div>
+            <p class="progress-text">0% Completed</p>
+          </div>
+
+          <div class="card" onclick="openNotes('Aptitude')">
+            <h3>Aptitude</h3>
+            <div class="progress-container">
+              <div class="progress-bar" style="width: 0%"></div>
+            </div>
+            <p class="progress-text">0% Completed</p>
+          </div>
+
+          <div class="card" onclick="openNotes('DSA')">
+            <h3>DSA</h3>
+            <div class="progress-container">
+              <div class="progress-bar" style="width: 0%"></div>
+            </div>
+            <p class="progress-text">0% Completed</p>
+          </div>
+
+          <div class="card" onclick="openNotes('UI / UX')">
+            <h3>UI / UX</h3>
+            <div class="progress-container">
+              <div class="progress-bar" style="width: 0%"></div>
+            </div>
+            <p class="progress-text">0% Completed</p>
+          </div>
+
+          <div class="card" onclick="openNotes('Web Dev')">
+            <h3>Web Dev</h3>
+            <div class="progress-container">
+              <div class="progress-bar" style="width: 0%"></div>
+            </div>
+            <p class="progress-text">0% Completed</p>
+          </div>
+
+          <div class="card" onclick="openNotes('Machine Learning')">
+            <h3>Machine Learning</h3>
+            <div class="progress-container">
+              <div class="progress-bar" style="width: 0%"></div>
+            </div>
+            <p class="progress-text">0% Completed</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="quizzes" class="content-section" style="display: none">
+        <h2>Quizzes</h2>
+
+        <div id="quiz-list" class="grid-container">
+          <!-- Reuse card style for quizzes -->
+          <div class="card" onclick="openQuiz('Data Analytics')">
+            <h3>Data Analytics Quiz</h3>
+          </div>
+          <div class="card" onclick="openQuiz('Aptitude')">
+            <h3>Aptitude Quiz</h3>
+          </div>
+          <div class="card" onclick="openQuiz('DSA')">
+            <h3>DSA Quiz</h3>
+          </div>
+          <div class="card" onclick="openQuiz('UI / UX')">
+            <h3>UI / UX Quiz</h3>
+          </div>
+          <div class="card" onclick="openQuiz('Web Dev')">
+            <h3>Web Dev Quiz</h3>
+          </div>
+          <div class="card" onclick="openQuiz('Machine Learning')">
+            <h3>Machine Learning Quiz</h3>
+          </div>
+        </div>
+
+        <div id="quiz-interface" style="display: none; padding: 20px;">
+          <div id="quiz-questions"></div>
+        </div>
+      </section>
+
+      <section id="settings" class="content-section" style="display: none">
+        <h2>Settings</h2>
+
+        <form class="settings-form" onsubmit="event.preventDefault(); alert('Profile Updated!');">
+          <label>Name</label>
+
+          <input type="text" placeholder="Enter your name" />
+
+          <label>Email</label>
+
+          <input type="email" placeholder="Enter your email" />
+
+          <div class="row">
+            <div>
+              <label>Class</label>
+
+              <input type="text" placeholder="Class" />
+            </div>
+
+            <div>
+              <label>Goal</label>
+
+              <input type="text" placeholder="Goal" />
+            </div>
+          </div>
+
+          <button class="btn-save">Save Changes</button>
+        </form>
+      </section>
+
+      <section id="notes" class="content-section" style="display: none">
+        <h2>Notes</h2>
+
+        <div id="notes-content" class="notes-display">
+          <div class="empty-state">
+            <i class="fa-regular fa-folder-open"></i>
+
+            <p>Select a module to view notes.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="pyqs" class="content-section" style="display: none">
+        <h2>Previous Year Questions</h2>
+
+        <div class="grid-container">
+          <div class="card" onclick="openPYQ('2023')">
+            <i class="fa-solid fa-file-pdf"
+              style="font-size: 2em; color: var(--primary-color); margin-bottom: 10px;"></i>
+            <h3>2023 Papers</h3>
+            <p style="font-size: 0.9em; color: gray;">Click to View PDF</p>
+          </div>
+
+          <div class="card" onclick="openPYQ('2022')">
+            <i class="fa-solid fa-file-pdf"
+              style="font-size: 2em; color: var(--primary-color); margin-bottom: 10px;"></i>
+            <h3>2022 Papers</h3>
+            <p style="font-size: 0.9em; color: gray;">Click to View PDF</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Teacher Dashboard Section -->
+      <section id="teacher-section" class="content-section" style="display: none;">
+        <h2>Teacher Dashboard</h2>
+
+        <div class="admin-panel"
+          style="background: var(--card-bg); padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); margin-bottom: 20px;">
+          <h3
+            style="border-bottom: 2px solid var(--primary-color); padding-bottom: 10px; margin-bottom: 20px; color: var(--primary-color);">
+            Select Course to Manage</h3>
+          <div class="form-group" style="margin-bottom: 15px;">
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Choose Module / Subject</label>
+            <select id="courseSelect" onchange="loadCourseDetails()"
+              style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; background: var(--bg-color); color: var(--text-color);">
+              <option value="">-- Select a Course --</option>
+              <!-- Populated by JS -->
+            </select>
+          </div>
+        </div>
+
+        <div id="managementSection" style="display:none;">
+          <!-- YouTube Links -->
+          <div class="admin-panel"
+            style="background: var(--card-bg); padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); margin-bottom: 20px;">
+            <h3><i class="fa-brands fa-youtube" style="color:red;"></i> Add Video Lecture</h3>
+            <div class="form-group" style="margin-bottom: 15px;">
+              <label style="display: block; margin-bottom: 5px; font-weight: bold;">Video Title</label>
+              <input type="text" id="ytTitle" placeholder="e.g., Lecture 1: Introduction"
+                style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; background: var(--bg-color); color: var(--text-color);">
+            </div>
+            <div class="form-group" style="margin-bottom: 15px;">
+              <label style="display: block; margin-bottom: 5px; font-weight: bold;">YouTube URL</label>
+              <input type="text" id="ytUrl" placeholder="https://youtube.com/..."
+                style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; background: var(--bg-color); color: var(--text-color);">
+            </div>
+            <button class="btn-action" onclick="addYoutubeLink()"
+              style="background: var(--primary-color); color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer;">Add
+              Video</button>
+          </div>
+
+          <!-- Upload Material -->
+          <div class="admin-panel"
+            style="background: var(--card-bg); padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); margin-bottom: 20px;">
+            <h3><i class="fa-solid fa-file-arrow-up"></i> Upload Study Material</h3>
+            <div class="form-group" style="margin-bottom: 15px;">
+              <label style="display: block; margin-bottom: 5px; font-weight: bold;">Material Name</label>
+              <input type="text" id="matName" placeholder="e.g., Chapter 1 Notes"
+                style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; background: var(--bg-color); color: var(--text-color);">
+            </div>
+            <div class="form-group" style="margin-bottom: 15px;">
+              <label style="display: block; margin-bottom: 5px; font-weight: bold;">Difficulty Level</label>
+              <select id="matLevel"
+                style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; background: var(--bg-color); color: var(--text-color);">
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 15px;">
+              <label style="display: block; margin-bottom: 5px; font-weight: bold;">Select PDF File</label>
+              <input type="file" id="pdfUpload" accept=".pdf"
+                style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; background: var(--bg-color); color: var(--text-color);">
+            </div>
+            <button class="btn-action" onclick="uploadMaterial()"
+              style="background: var(--primary-color); color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer;">Upload
+              PDF</button>
+          </div>
+
+          <!-- Add Quiz Question -->
+          <div class="admin-panel"
+            style="background: var(--card-bg); padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); margin-bottom: 20px;">
+            <h3><i class="fa-solid fa-clipboard-question"></i> Add Quiz Question</h3>
+            <div class="form-group" style="margin-bottom: 15px;">
+              <label style="display: block; margin-bottom: 5px; font-weight: bold;">Question</label>
+              <input type="text" id="quizQ" placeholder="Enter question text"
+                style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; background: var(--bg-color); color: var(--text-color);">
+            </div>
+            <div class="form-group" style="margin-bottom: 15px;">
+              <label style="display: block; margin-bottom: 5px; font-weight: bold;">Options (Comma separated)</label>
+              <input type="text" id="quizOptions" placeholder="Option 1, Option 2, Option 3"
+                style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; background: var(--bg-color); color: var(--text-color);">
+            </div>
+            <div class="form-group" style="margin-bottom: 15px;">
+              <label style="display: block; margin-bottom: 5px; font-weight: bold;">Correct Option Index (0, 1, or
+                2)</label>
+              <input type="number" id="quizAns" min="0" max="3"
+                style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; background: var(--bg-color); color: var(--text-color);">
+            </div>
+            <div class="form-group" style="margin-bottom: 15px;">
+              <label style="display: block; margin-bottom: 5px; font-weight: bold;">Topic Tag</label>
+              <input type="text" id="quizTopic" placeholder="e.g., Basics"
+                style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; background: var(--bg-color); color: var(--text-color);">
+            </div>
+            <button class="btn-action" onclick="addQuizQuestion()"
+              style="background: var(--primary-color); color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer;">Add
+              Question</button>
+          </div>
+        </div>
+
+        <div class="admin-panel"
+          style="background: var(--card-bg); padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); margin-bottom: 20px;">
+          <h2 class="section-title"
+            style="border-bottom: 2px solid var(--primary-color); padding-bottom: 10px; margin-bottom: 20px; color: var(--primary-color);">
+            Manage Previous Year Questions</h2>
+          <div class="form-group" style="margin-bottom: 15px;">
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Select Year</label>
+            <select id="pyqYear"
+              style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; background: var(--bg-color); color: var(--text-color);">
+              <option value="2024">2024</option>
+              <option value="2023">2023</option>
+              <option value="2022">2022</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom: 15px;">
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Question Text</label>
+            <textarea id="pyqText" rows="3" placeholder="Enter the question text along with marks..."
+              style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; background: var(--bg-color); color: var(--text-color);"></textarea>
+          </div>
+          <button class="btn-action" onclick="addPYQ()"
+            style="background: var(--primary-color); color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer;">Add
+            PYQ</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
